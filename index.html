@@ -655,6 +655,7 @@
 
 <script src="/assets/contact-submit.js"></script>
 <script>
+{% include wizard-logic.js %}
 // ═══════════════════════════════════════════════════════════
 // CONFIG
 // ═══════════════════════════════════════════════════════════
@@ -821,18 +822,6 @@ document.getElementById('toStep3').addEventListener('click', () => {
 // ═══════════════════════════════════════════════════════════
 // SCORING
 // ═══════════════════════════════════════════════════════════
-function clasificar() {
-  if (respuestas.consumo === 0) {
-    return { nivel: 'ROJO', motivo: 'Por lo que indicás, no se trataría de una relación de consumo protegida por la Ley 24.240 (uso comercial/empresarial). Esto cambia el marco legal aplicable.' };
-  }
-  if (respuestas.prueba === 0) {
-    return { nivel: 'AMARILLO', motivo: 'Tu caso puede tener base, pero sin documentación es difícil avanzar. El primer paso sería reunir la prueba (contrato, resúmenes, comprobantes, comunicaciones).' };
-  }
-  const total = (respuestas.consumo || 0) + (respuestas.problema || 0) + (respuestas.prueba || 0) + (respuestas.monto || 0);
-  if (total >= 6) return { nivel: 'VERDE' };
-  if (total >= 4) return { nivel: 'AMARILLO' };
-  return { nivel: 'ROJO' };
-}
 
 // ═══════════════════════════════════════════════════════════
 // DATOS — Google Sheets + WhatsApp + Email
@@ -922,7 +911,7 @@ document.getElementById('verResultado').addEventListener('click', async () => {
   if (!datos.telefono) { marcarError('wTel','fTel'); return; }
   if (!document.getElementById('fConsent').checked) { marcarError('wConsent','fConsent'); return; }
 
-  const resultado = clasificar();
+  const resultado = WizardLogic.clasificar(respuestas);
   ultimoNivel = resultado.nivel;
 
   btn.disabled = true;
