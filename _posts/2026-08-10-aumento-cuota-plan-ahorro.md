@@ -7,6 +7,7 @@ vertical: "Planes de ahorro"
 wizard_vertical: ahorro
 slug: aumento-cuota-plan-ahorro
 date: 2026-08-10 10:00:00 -0300
+last_modified_at: 2026-08-10 10:00:00 -0300
 ---
 
 Empezaste con una cuota que entraba cómoda en tu presupuesto. Hoy esa misma cuota se lleva una porción de tu sueldo que nunca imaginaste. Y cada vez que preguntás, la respuesta es la misma: "es el valor móvil, señor, así funciona el sistema".

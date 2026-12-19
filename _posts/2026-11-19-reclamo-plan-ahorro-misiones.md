@@ -7,6 +7,7 @@ vertical: "Planes de ahorro"
 wizard_vertical: ahorro
 slug: reclamo-plan-ahorro-misiones
 date: 2026-11-19 09:00:00 -0300
+last_modified_at: 2026-11-19 09:00:00 -0300
 ---
 
 Tenés un problema con tu plan de ahorro —una cuota que no se explica, un auto adjudicado que no llega, una baja que no te liquidan— y la administradora no responde. Esta es la ruta de reclamo, en orden, para quien vive en Misiones.

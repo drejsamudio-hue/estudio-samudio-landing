@@ -7,6 +7,7 @@ vertical: "Débito duplicado"
 wizard_vertical: debito
 slug: doble-cobro-debito-automatico-que-hacer
 date: 2026-08-06 09:00:00 -0300
+last_modified_at: 2026-08-11 01:42:06 -0300
 ---
 
 ## Pagaste. Y te lo cobraron igual.

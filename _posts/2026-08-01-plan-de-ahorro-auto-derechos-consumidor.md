@@ -7,6 +7,7 @@ vertical: "Planes de ahorro"
 wizard_vertical: ahorro
 slug: plan-de-ahorro-auto-derechos-consumidor
 date: 2026-08-01 09:00:00 -0300
+last_modified_at: 2026-08-11 01:42:06 -0300
 ---
 
 ## El problema que probablemente te trajo hasta acá

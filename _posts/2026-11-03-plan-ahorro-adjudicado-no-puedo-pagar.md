@@ -7,6 +7,7 @@ vertical: "Planes de ahorro"
 wizard_vertical: ahorro
 slug: plan-ahorro-adjudicado-no-puedo-pagar
 date: 2026-11-03 09:00:00 -0300
+last_modified_at: 2026-11-03 09:00:00 -0300
 ---
 
 Durante años esperaste la adjudicación. Llegó. Y con ella, dos números que no cierran: la **integración** que te piden para entregarte el auto y una **cuota** que hoy pesa mucho más que cuando firmaste.

@@ -7,6 +7,7 @@ vertical: "Planes de ahorro"
 wizard_vertical: ahorro
 slug: plan-ahorro-no-me-entregan-el-auto
 date: 2026-08-10 09:00:00 -0300
+last_modified_at: 2026-08-10 09:00:00 -0300
 ---
 
 Firmaste un plan de ahorro para llegar al 0 km. Pagaste puntualmente. Un día te llegó la noticia esperada: *adjudicado*. Y ahí empezó el verdadero problema.
