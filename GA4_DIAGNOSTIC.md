@@ -1,66 +1,42 @@
-# Diagnóstico GA4 — Eventos No Se Registran
+# Diagnóstico GA4 — conversiones `dictamen_view` y `whatsapp_click`
 
-## Problema
-Los eventos `dictamen_view` y `whatsapp_click` se disparan en JavaScript pero no aparecen en Google Analytics 4.
+## Antes de empezar: dónde probar
 
-## Checklist de Diagnóstico
+La medición **solo existe en producción**: `https://consumidormisiones.com.ar` (o `www.`).
+En cualquier otro dominio (GitHub Pages, `localhost`, vistas previas) los eventos se guardan en
+`window.samudioPreviewEvents` y **nunca** se envían a Google. Tampoco se mide a navegadores
+automatizados (Lighthouse, robots). Probar en otro dominio da siempre "no llega", por diseño.
 
-### 1️⃣ Verificar si GA4 recibe CUALQUIER evento
-- [ ] Abre: https://analytics.google.com/analytics/web/#/a403262123p548273838/admin
-- [ ] Ve a: **Admin** → **Real-time** (o **Tiempo real**)
-- [ ] Abre la landing en otra pestaña: https://drejsamudio-hue.github.io/estudio-samudio-landing/
-- [ ] Espera 5 segundos y mira el panel de tiempo real
-- [ ] **¿Ves eventos appearing en el panel de tiempo real?**
+## 1. Ver qué pasa con cada evento
 
-#### Si ves eventos en tiempo real:
-✅ GA4 está recibiendo datos → problema específico de `dictamen_view`/`whatsapp_click`
+1. Abrir `https://consumidormisiones.com.ar/?debug_ga4=1` en Chrome, sin bloqueadores de anuncios.
+2. F12 → **Console**.
+3. Completar la evaluación y tocar **Consultar mi caso por WhatsApp**.
+4. Leer el estado que imprime cada evento del evaluador:
 
-#### Si NO ves eventos en tiempo real:
-❌ GA4 no recibe datos → problema global de configuración
+| Consola | Significa | Qué hacer |
+|---|---|---|
+| `[GA4] dictamen_view: sent` | Entregado a gtag.js ya cargado | Seguir con el paso 2 |
+| `[GA4] dictamen_view: queued` | Quedó en `dataLayer`: gtag.js todavía no cargó o está bloqueado | Esperar 3 s o hacer scroll; si sigue en `queued`, revisar bloqueadores y la pestaña **Network** (`gtag/js?id=G-LTD1RWM91T`) |
+| `[GA4] dictamen_view: preview` | No estás en el dominio de producción | Abrir la URL del paso 1 |
 
----
+`whatsapp_click` no pasa por esa línea de consola: lo genera `assets/cta-measurement.js` al tocar
+cualquier enlace con `data-destination="whatsapp"`. Para verlo: pestaña **Network**, filtrar por
+`collect`, y buscar `en=whatsapp_click`.
 
-### 2️⃣ Verificar el Measurement ID correcto
-- [ ] En GA4 Admin → **Data Streams**
-- [ ] Haz clic en tu web stream (debe estar llamado algo como "Estudio Samudio" o tu dominio)
-- [ ] Busca **Measurement ID** (empieza con `G-`)
-- [ ] **¿Es `G-LTD1RWM91T`?**
+## 2. Confirmar en GA4
 
-Si es diferente, hay que actualizar el HTML.
+- **Informes → Tiempo real**: ambos eventos deben aparecer en menos de un minuto.
+- Si la consola dice `sent` y Tiempo real no los muestra: revisar que el flujo de datos web sea el de
+  **Measurement ID `G-LTD1RWM91T`** y que no haya filtros de tráfico interno excluyendo tu IP
+  (Admin → Flujos de datos → Configurar etiqueta → Definir tráfico interno).
 
----
+## 3. Configuración del panel (una sola vez)
 
-### 3️⃣ Verificar si el evento `page_view` aparece
-- [ ] En GA4 Admin → **Events** (o **Eventos**)
-- [ ] Busca `page_view` en la lista
-- [ ] **¿Aparece en la tabla?**
+1. **Admin → Eventos**: marcar `dictamen_view` y `whatsapp_click` como **eventos clave**.
+2. **Admin → Definiciones personalizadas → Crear dimensión personalizada** (alcance: evento):
+   `vertical`, `nivel`, `cta_id`. Sin esto, los parámetros llegan pero no se pueden usar en informes.
 
-Si `page_view` aparece = GA4 recibe datos, problema específico de `dictamen_view`
-Si `page_view` NO aparece = GA4 no recibe datos, problema de configuración global
+## Criterio de cierre
 
----
-
-### 4️⃣ Verificar la consola del navegador (Browser Console)
-- [ ] En Chrome, abre la landing
-- [ ] Presiona **F12** (abre Developer Tools)
-- [ ] Ve a la pestaña **Console**
-- [ ] Completa el wizard
-- [ ] **¿Ves mensajes `[GA4] Evento disparado:` en la consola?**
-
-Si sí = eventos se disparan, problema es que GA4 no los recibe
-Si no = eventos no se disparan, hay error en JavaScript
-
----
-
-## Próximos Pasos Según Resultado
-
-**Si recibe eventos globalmente pero no `dictamen_view`:**
-→ Revisar si la función `gv()` se llama en el momento correcto
-
-**Si no recibe eventos globalmente:**
-→ Verificar Measurement ID en el HTML vs. GA4 Admin
-→ Verificar si hay bloqueador de anuncios/scripts habilitado
-
----
-
-Reportá aquí qué encontrás:
+Tras completar una evaluación y tocar WhatsApp en producción, ambos eventos aparecen en Tiempo real.

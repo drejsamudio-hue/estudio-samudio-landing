@@ -684,9 +684,9 @@ let submissionIdPendiente = null;
 function gv(event, params){
   try{
     if(typeof gtag==='function') {
-      if (window.samudioTrack) window.samudioTrack(event, params || {});
-      else gtag('event', event, params || {});
-      if(window.location.search.includes('debug_ga4=1')) console.log(`[GA4] Evento disparado: ${event}`, params || {});
+      // samudioTrack informa el destino real: preview | queued | sent (ver GA4_DIAGNOSTIC.md).
+      const estado = window.samudioTrack ? window.samudioTrack(event, params || {}) : (gtag('event', event, params || {}), 'sin-filtro');
+      if(window.location.search.includes('debug_ga4=1')) console.log(`[GA4] ${event}: ${estado}`, params || {});
     }
   }catch(e){
     if(window.location.search.includes('debug_ga4=1')) console.warn(`[GA4] No se pudo enviar: ${event}`, e);
