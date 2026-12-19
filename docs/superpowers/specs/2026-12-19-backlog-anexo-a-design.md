@@ -15,7 +15,7 @@ de la landing sin cambiar nada visible.
 | ISS-01 | `gv()` informa en consola si el evento se **envió**, quedó **en cola de vista previa** o **no hay gtag cargado**; `GA4_DIAGNOSTIC.md` se reescribe para probar en producción | La consola actual imprime "disparado" aunque nada salga; el checklist apunta a `github.io`, donde la medición está bloqueada por diseño |
 | ISS-04 | Se quita el placeholder; el ejemplo pasa a la ayuda `.hint` de la etiqueta (5,84:1) | Contraste real 2,31:1; un placeholder oscuro se confunde con un valor cargado (consejo de diseño) |
 | ISS-08 | Retirar el CSS de escalas; criterio: la landing funciona con zoom del navegador al 200 % | Decidido por el consejo de diseño |
-| ISS-07 | `clasificar(respuestas)` pasa a módulo puro `assets/wizard-logic.js` (patrón UMD de `contact-submit.js`) con suite `node:test` | Requiere extraer la función: hoy lee la global `respuestas` |
+| ISS-07 | `clasificar(respuestas)` pasa a módulo puro `_includes/wizard-logic.js` (volcado en línea; patrón UMD de `contact-submit.js`) con suite `node:test` | Requiere extraer la función: hoy lee la global `respuestas` |
 | ISS-06 | `PREGUNTAS`, `NORMAS`, `ETIQUETAS` → `_data/wizard.json`, volcados en línea con `{{ site.data.wizard \| jsonify }}` | Sin `fetch` (no sumar una petición a la landing); exige front matter vacío en `index.html` |
 | ISS-05 | `_includes/tokens.css` y `_includes/ga4-bootstrap.html` compartidos por `index.html` y `_layouts/default.html`; carga diferida unificada en scroll/pointerdown/3 s | Los `:root` ya divergieron: la unión debe conservar `--serif` y `--display`, `--verde/--amarillo/--rojo`, `--sombra-alta` |
 | ISS-09 | Estilo del `span.go` de las 5 tarjetas a una regla `.vbtn .go` | — |
