@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Cero cambios visibles en la landing salvo el color del placeholder (`#B0A896` → `#766B5A`).
+- Cero cambios visibles en la landing salvo: el ejemplo de Localidad pasa del placeholder a la ayuda de la etiqueta, y desaparece el CSS de escalas (sin efecto visible hoy).
 - Ningún dato personal llega a GA4; la lista blanca de `samudioTrack` (`assets/cta-measurement.js:4`) no se amplía.
 - Solo plugins de la lista blanca de GitHub Pages; no se agregan gemas.
 - La medición sigue bloqueada fuera de `^(www\.)?consumidormisiones\.com\.ar$` y para navegadores automatizados.
@@ -119,17 +119,19 @@ test('index.html no contiene Liquid fuera del volcado de datos e includes', () =
 - [ ] **Step 5: Commit** — `git commit -m "fix(ga4): la consola informa preview/queued/sent y el diagnóstico apunta a producción (ISS-01)" -- assets/cta-measurement.js index.html GA4_DIAGNOSTIC.md tests/cta-measurement.test.cjs`
 - [ ] **Step 6 (humano, tras el despliegue):** completar una evaluación y tocar WhatsApp en producción; confirmar ambos eventos en Tiempo real. Este es el criterio de aceptación original del ISS-01.
 
-### Task 4: Contraste del placeholder (ISS-04)
+### Task 4: Ejemplo de Localidad sin placeholder (ISS-04, decisión del consejo)
 
 **Files:**
-- Modify: `index.html:260` (`input::placeholder{color:#766B5A}`)
+- Modify: `index.html` (`fLocalidad` ~552–553; regla `input::placeholder` línea 260)
 - Test: `tests/contrast.test.cjs`
 
-- [ ] **Step 1: Test** `placeholder supera 4,5:1 sobre --nieve y sobre #fff`: lee `index.html`, extrae el color de `input::placeholder` con regex, calcula contraste WCAG 2.x (luminancia relativa) contra `#FEFCF8` y `#FFFFFF`; asserts `>= 4.5` en ambos.
-- [ ] **Step 2: Correr** → FAIL (2,31).
-- [ ] **Step 3: Cambiar** el color a `#766B5A`.
-- [ ] **Step 4: Correr** `node --test tests/` → PASS (5,10 y 5,22).
-- [ ] **Step 5: Commit** — `git commit -m "fix(a11y): placeholder del formulario a 5,1:1 (ISS-04)" -- index.html tests/contrast.test.cjs`
+Decisión: un placeholder oscuro se confunde con un valor cargado; uno claro no llega a AA. Se quita y el ejemplo va a la ayuda existente `.hint` (`var(--tinta-45)` = `#5A6474`, 5,84:1 sobre `#FEFCF8`).
+
+- [ ] **Step 1: Tests**: `el formulario no usa placeholders` (`index.html` no matchea `/placeholder=/`); `la etiqueta de Localidad trae el ejemplo` (matchea `/<label class="lb" for="fLocalidad">Localidad <span class="hint">\(ej\.: Posadas, Oberá\)<\/span><\/label>/`); `.hint supera 4,5:1 sobre --nieve` (resuelve `--tinta-45` desde el `:root` y calcula contraste WCAG 2.x contra `#FEFCF8`, assert `>= 4.5`).
+- [ ] **Step 2: Correr** → FAIL.
+- [ ] **Step 3: Cambiar** la etiqueta, quitar el atributo `placeholder` y la regla `input::placeholder`.
+- [ ] **Step 4: Correr** `node --test tests/` → PASS.
+- [ ] **Step 5: Commit** — `git commit -m "fix(a11y): ejemplo de Localidad en la etiqueta, sin placeholder (ISS-04)" -- index.html tests/contrast.test.cjs`
 
 ### Task 5: Tokens y bootstrap de GA4 compartidos (ISS-05)
 
@@ -145,7 +147,7 @@ test('index.html no contiene Liquid fuera del volcado de datos e includes', () =
 - [ ] **Step 2: Correr** → FAIL.
 - [ ] **Step 3: Crear los includes y reemplazar** los bloques en ambas páginas. Actualizar `DESIGN.md`: la fuente única es `_includes/tokens.css`.
 - [ ] **Step 4: Correr** `node --test tests/` → PASS.
-- [ ] **Step 5: Build y comparación visual** — `bundle exec jekyll build`; capturas Playwright (deviceScaleFactor 1, 390×844 y 1280×800) de `/`, `/notas/` y una nota, antes (desde `main`) y después; diferencia de píxeles nula salvo el placeholder.
+- [ ] **Step 5: Build y comparación visual** — `bundle exec jekyll build`; capturas Playwright (deviceScaleFactor 1, 390×844 y 1280×800) de `/`, `/notas/` y una nota, antes (desde `main`) y después; diferencia de píxeles nula.
 - [ ] **Step 6: Commit** — `git commit -m "refactor: tokens y bootstrap GA4 en includes compartidos (ISS-05)" -- _includes/tokens.css _includes/ga4-bootstrap.html index.html _layouts/default.html DESIGN.md tests/shared-includes.test.cjs`
 
 ### Task 6: Estilos repetidos de las tarjetas (ISS-09)
@@ -175,9 +177,20 @@ test('index.html no contiene Liquid fuera del volcado de datos e includes', () =
 - [ ] **Step 4: Correr tests; build** y verificar que `_site/sitemap.xml` muestra lastmod distintos y que el JSON-LD de una nota trae `dateModified`.
 - [ ] **Step 5: Commit** — `git commit -m "feat(seo): last_modified_at real en las notas (ISS-10)" -- _posts _layouts/post.html tests/posts-frontmatter.test.cjs`
 
-### Task 8: Escalas de texto (ISS-08) — en espera de decisión
+### Task 8: Retirar las escalas de texto (ISS-08, decisión del consejo)
 
-Sin implementación hasta que el consejo de diseño decida entre **(a)** control visible y persistente (`localStorage es_escala`, valores `normal|grande|mayor`) o **(b)** retirar el CSS de `index.html:383-408`. Cuando se decida, se agrega aquí como tarea con su test (por (a): el control existe y cambia `html[data-escala]`; por (b): `index.html` no contiene `data-escala`).
+**Files:**
+- Modify: `index.html` (bloque `html[data-escala=…]`, líneas ~383–408)
+- Test: añadir a `tests/shared-includes.test.cjs`
+
+Decisión: ningún control lo activa y cada cambio de diseño lo mantiene; el zoom del navegador cubre la necesidad.
+
+- [ ] **Step 1: Test** `la landing no declara escalas propias`: `index.html` no contiene `data-escala`.
+- [ ] **Step 2: Correr** → FAIL.
+- [ ] **Step 3: Borrar** el bloque completo de reglas `html[data-escala=…]`.
+- [ ] **Step 4: Correr** `node --test tests/` → PASS.
+- [ ] **Step 5: Verificación de zoom 200 % (WCAG 1.4.4)** — Playwright a 640×400 CSS px con deviceScaleFactor 1 (equivale a 1280×800 al 200 %) y a 195×422 (390×844 al 200 %): recorrer paso 1 → dictamen; esperado: sin scroll horizontal (`document.documentElement.scrollWidth <= innerWidth`), botones y campos visibles y operables.
+- [ ] **Step 6: Commit** — `git commit -m "chore(css): retirar escalas de texto sin control (ISS-08)" -- index.html tests/shared-includes.test.cjs`
 
 ---
 

@@ -13,7 +13,8 @@ de la landing sin cambiar nada visible.
 | Issue | Qué se hace | Corrección respecto del anexo |
 |---|---|---|
 | ISS-01 | `gv()` informa en consola si el evento se **envió**, quedó **en cola de vista previa** o **no hay gtag cargado**; `GA4_DIAGNOSTIC.md` se reescribe para probar en producción | La consola actual imprime "disparado" aunque nada salga; el checklist apunta a `github.io`, donde la medición está bloqueada por diseño |
-| ISS-04 | Placeholder a `#766B5A` (5,1:1 sobre `#FEFCF8`, 5,2:1 sobre `#fff` en foco) | Contraste real 2,31:1 |
+| ISS-04 | Se quita el placeholder; el ejemplo pasa a la ayuda `.hint` de la etiqueta (5,84:1) | Contraste real 2,31:1; un placeholder oscuro se confunde con un valor cargado (consejo de diseño) |
+| ISS-08 | Retirar el CSS de escalas; criterio: la landing funciona con zoom del navegador al 200 % | Decidido por el consejo de diseño |
 | ISS-07 | `clasificar(respuestas)` pasa a módulo puro `assets/wizard-logic.js` (patrón UMD de `contact-submit.js`) con suite `node:test` | Requiere extraer la función: hoy lee la global `respuestas` |
 | ISS-06 | `PREGUNTAS`, `NORMAS`, `ETIQUETAS` → `_data/wizard.json`, volcados en línea con `{{ site.data.wizard \| jsonify }}` | Sin `fetch` (no sumar una petición a la landing); exige front matter vacío en `index.html` |
 | ISS-05 | `_includes/tokens.css` y `_includes/ga4-bootstrap.html` compartidos por `index.html` y `_layouts/default.html`; carga diferida unificada en scroll/pointerdown/3 s | Los `:root` ya divergieron: la unión debe conservar `--serif` y `--display`, `--verde/--amarillo/--rojo`, `--sombra-alta` |
@@ -25,11 +26,10 @@ de la landing sin cambiar nada visible.
 - **Contenido** (redacción jurídica, no código): ISS-02 descuentos sobre el sueldo, ISS-03 segunda nota fintech, **nota extra para débito duplicado** (1 sola nota, omitido en el anexo), redacción de `faq` para las 15 notas.
 - **Panel de GA4** (no está en el repo): marcar `dictamen_view` y `whatsapp_click` como eventos clave, registrar `vertical` y `nivel` como dimensiones personalizadas.
 - **ISS-11**: rutina mensual de CrUX/Search Console, fuera del repo.
-- **ISS-08**: decisión de diseño pendiente (activar control de escala o retirar el CSS). Se resuelve en el consejo de diseño; el plan deja la tarea en espera.
 
 ## Restricciones
 
-- Cero cambios visibles en la landing salvo el color del placeholder.
+- Cero cambios visibles en la landing salvo el ejemplo de Localidad, que pasa del placeholder a la etiqueta.
 - Ningún dato personal a GA4 (regla vigente de `gv()` y `samudioTrack`).
 - Hosting: GitHub Pages estándar (gema `github-pages`), sin plugins fuera de su lista blanca.
 - Tests sin navegador, con `node --test` (Node 22), como `tests/contact-submit.test.cjs`.
