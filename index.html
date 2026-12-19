@@ -169,9 +169,10 @@
   .vbtn.sel .vico{background:var(--tierra);color:#fff;box-shadow:none}
   .vbtn b{font-family:var(--display);font-weight:700;font-size:24px;line-height:1.1;letter-spacing:-.5px;display:block;margin-bottom:8px}
   .vbtn .d{font-size:16px;color:var(--tinta-70);line-height:1.5;display:block}
-  .vbtn .go{margin-top:auto;font-size:14px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--tierra);
-            display:flex;align-items:center;gap:7px;transition:gap .18s}
-  .vbtn:hover .go{gap:11px;opacity:1}
+  .vbtn .go{margin-top:auto;font-size:13px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--tierra);
+            display:flex;align-items:center;gap:5px;white-space:nowrap}
+  /* El gap animado en hover (7px → 11px) nunca se vio: lo pisaba un style en línea. Pendiente de decisión. */
+  .vbtn:hover .go{opacity:1}
   .vbtn > span:nth-child(2){flex:1}
   @media(min-width:660px){
     .verticales .vbtn:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;align-items:center;gap:22px}
@@ -428,7 +429,7 @@
               <b>Plan de ahorro de auto</b>
               <span class="d">Cuota que se disparó, no te entregan el vehículo, integraciones o cargos sorpresa, trabas para dar de baja.</span>
             </span>
-            <span class="go" style="display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;white-space:nowrap"><span class="go-tx">Es mi caso</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="go"><span class="go-tx">Es mi caso</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </button>
           <button class="vbtn" data-v="banco" type="button">
             <span class="vico">
@@ -438,7 +439,7 @@
               <b>Reclamo bancario</b>
               <span class="d">Seguro no solicitado, comisiones o cargos que no reconocés, débitos automáticos no autorizados.</span>
             </span>
-            <span class="go" style="display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;white-space:nowrap"><span class="go-tx">Es mi caso</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="go"><span class="go-tx">Es mi caso</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </button>
           <button class="vbtn" data-v="fintech" type="button">
             <span class="vico">
@@ -448,7 +449,7 @@
               <b>Fintech / préstamo digital</b>
               <span class="d">Préstamo que no pediste, cargo o membresía no autorizada en billetera digital o plataforma online.</span>
             </span>
-            <span class="go" style="display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;white-space:nowrap"><span class="go-tx">Es mi caso</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="go"><span class="go-tx">Es mi caso</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </button>
           <button class="vbtn" data-v="debito" type="button">
             <span class="vico">
@@ -458,7 +459,7 @@
               <b>Débito duplicado</b>
               <span class="d">Pagaste manualmente y el proveedor igual ejecutó el débito automático, cobrándote dos veces.</span>
             </span>
-            <span class="go" style="display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;white-space:nowrap"><span class="go-tx">Es mi caso</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="go"><span class="go-tx">Es mi caso</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </button>
           <button class="vbtn" data-v="descuentos" type="button">
             <span class="vico">
@@ -468,7 +469,7 @@
               <b>Descuentos que se comen tu sueldo</b>
               <span class="d">Entre cuotas de préstamos y débitos automáticos te queda muy poco del sueldo, o no te dejan frenar los débitos.</span>
             </span>
-            <span class="go" style="display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;white-space:nowrap"><span class="go-tx">Es mi caso</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="go"><span class="go-tx">Es mi caso</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </button>
         </div>
       </div>
