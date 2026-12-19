@@ -16,7 +16,7 @@
 - Ningún dato personal llega a GA4; la lista blanca de `samudioTrack` (`assets/cta-measurement.js:4`) no se amplía.
 - Solo plugins de la lista blanca de GitHub Pages; no se agregan gemas.
 - La medición sigue bloqueada fuera de `^(www\.)?consumidormisiones\.com\.ar$` y para navegadores automatizados.
-- Tests: `node --test tests/` debe pasar entero al cierre de cada tarea.
+- Tests: `node --test tests/*.test.cjs` debe pasar entero al cierre de cada tarea.
 - Commits con el pie de atribución vigente de la sesión.
 
 ## Review Focus
@@ -63,7 +63,7 @@ test('index.html no contiene Liquid fuera del volcado de datos e includes', () =
 
 - [ ] **Step 2: Correr y ver que falla** — `node --test tests/wizard-data.test.cjs` → FAIL (`Cannot find module '../_data/wizard.json'`).
 - [ ] **Step 3: Generar `_data/wizard.json`** evaluando los tres objetos actuales con Node (`vm`) y serializándolos con `JSON.stringify(obj, null, 2)`, para no transcribir a mano el contenido jurídico. Reemplazar las líneas 697–823 por el volcado de la sección Interfaces y anteponer `---\n---\n` a `index.html`.
-- [ ] **Step 4: Correr tests** — `node --test tests/` → PASS.
+- [ ] **Step 4: Correr tests** — `node --test tests/*.test.cjs` → PASS.
 - [ ] **Step 5: Build y verificación funcional** — `bundle install && bundle exec jekyll build`; luego, con `npx http-server _site -p 4000` (o `python3 -m http.server -d _site 4000`), un script Playwright que: abre `/?vertical=descuentos` y verifica que el paso 2 muestra "Tus descuentos sobre el sueldo"; abre `/`, elige "ahorro", responde, recarga y verifica que el progreso se conserva. Esperado: ambos OK, cero errores en consola.
 - [ ] **Step 6: Commit** — `git add _data/wizard.json index.html tests/wizard-data.test.cjs && git commit -m "refactor(wizard): datos del evaluador a _data/wizard.json (ISS-06)"`
 
@@ -93,7 +93,7 @@ test('index.html no contiene Liquid fuera del volcado de datos e includes', () =
 
 - [ ] **Step 2: Correr y ver que falla** — `node --test tests/wizard-logic.test.cjs` → FAIL (módulo inexistente).
 - [ ] **Step 3: Implementar** `_includes/wizard-logic.js` moviendo el cuerpo actual de `index.html:947-958` con `respuestas` como parámetro; textos de `motivo` sin cambios. Cablear la landing según Interfaces.
-- [ ] **Step 4: Correr tests** — `node --test tests/` → PASS.
+- [ ] **Step 4: Correr tests** — `node --test tests/*.test.cjs` → PASS.
 - [ ] **Step 5: Verificación** — build + Playwright: completar un caso que dé VERDE y verificar que se muestra el dictamen.
 - [ ] **Step 6: Commit** — `git commit -m "test(wizard): clasificar como módulo puro con suite node (ISS-07)" -- _includes/wizard-logic.js index.html tests/wizard-logic.test.cjs`
 
@@ -115,7 +115,7 @@ test('index.html no contiene Liquid fuera del volcado de datos e includes', () =
   - `no deja pasar parámetros fuera de la lista blanca`: `params` con `nombre:'X'` → el objeto enviado no tiene `nombre`.
 - [ ] **Step 2: Correr y ver que falla** — `node --test tests/cta-measurement.test.cjs` → FAIL (retorno `undefined`).
 - [ ] **Step 3: Implementar** los retornos en `samudioTrack` y el log en `gv()` según Interfaces. Reescribir `GA4_DIAGNOSTIC.md`: probar **solo** en `https://consumidormisiones.com.ar/?debug_ga4=1`; leer el estado en consola; `queued` persistente = bloqueador o gtag.js sin cargar; `sent` y ausencia en Tiempo real = revisar el panel de GA4 (stream, filtros de IP, eventos clave). Agregar sección "Configuración del panel" con: marcar `dictamen_view` y `whatsapp_click` como eventos clave y registrar `vertical`, `nivel`, `cta_id` como dimensiones personalizadas de evento.
-- [ ] **Step 4: Correr tests** — `node --test tests/` → PASS.
+- [ ] **Step 4: Correr tests** — `node --test tests/*.test.cjs` → PASS.
 - [ ] **Step 5: Commit** — `git commit -m "fix(ga4): la consola informa preview/queued/sent y el diagnóstico apunta a producción (ISS-01)" -- assets/cta-measurement.js index.html GA4_DIAGNOSTIC.md tests/cta-measurement.test.cjs`
 - [ ] **Step 6 (humano, tras el despliegue):** completar una evaluación y tocar WhatsApp en producción; confirmar ambos eventos en Tiempo real. Este es el criterio de aceptación original del ISS-01.
 
@@ -130,7 +130,7 @@ Decisión: un placeholder oscuro se confunde con un valor cargado; uno claro no 
 - [ ] **Step 1: Tests**: `el formulario no usa placeholders` (`index.html` no matchea `/placeholder=/`); `la etiqueta de Localidad trae el ejemplo` (matchea `/<label class="lb" for="fLocalidad">Localidad <span class="hint">\(ej\.: Posadas, Oberá\)<\/span><\/label>/`); `.hint supera 4,5:1 sobre --nieve` (resuelve `--tinta-45` desde el `:root` y calcula contraste WCAG 2.x contra `#FEFCF8`, assert `>= 4.5`).
 - [ ] **Step 2: Correr** → FAIL.
 - [ ] **Step 3: Cambiar** la etiqueta, quitar el atributo `placeholder` y la regla `input::placeholder`.
-- [ ] **Step 4: Correr** `node --test tests/` → PASS.
+- [ ] **Step 4: Correr** `node --test tests/*.test.cjs` → PASS.
 - [ ] **Step 5: Commit** — `git commit -m "fix(a11y): ejemplo de Localidad en la etiqueta, sin placeholder (ISS-04)" -- index.html tests/contrast.test.cjs`
 
 ### Task 5: Tokens y bootstrap de GA4 compartidos (ISS-05)
@@ -146,7 +146,7 @@ Decisión: un placeholder oscuro se confunde con un valor cargado; uno claro no 
 - [ ] **Step 1: Tests**: `ninguna página declara :root a mano` (`index.html` y `_layouts/default.html` no contienen `:root{`); `ambas páginas incluyen tokens y bootstrap` (contienen los dos `{% include … %}`); `tokens.css define todas las variables usadas` (toda `var(--x)` de `index.html`, `_layouts/*.html`, `notas.md`, `quien-soy.md`, `privacidad.md`, `404.html` está declarada en `_includes/tokens.css`).
 - [ ] **Step 2: Correr** → FAIL.
 - [ ] **Step 3: Crear los includes y reemplazar** los bloques en ambas páginas. Actualizar `DESIGN.md`: la fuente única es `_includes/tokens.css`.
-- [ ] **Step 4: Correr** `node --test tests/` → PASS.
+- [ ] **Step 4: Correr** `node --test tests/*.test.cjs` → PASS.
 - [ ] **Step 5: Build y comparación visual** — `bundle exec jekyll build`; capturas Playwright (deviceScaleFactor 1, 390×844 y 1280×800) de `/`, `/notas/` y una nota, antes (desde `main`) y después; diferencia de píxeles nula.
 - [ ] **Step 6: Commit** — `git commit -m "refactor: tokens y bootstrap GA4 en includes compartidos (ISS-05)" -- _includes/tokens.css _includes/ga4-bootstrap.html index.html _layouts/default.html DESIGN.md tests/shared-includes.test.cjs`
 
@@ -188,7 +188,7 @@ Decisión: ningún control lo activa y cada cambio de diseño lo mantiene; el zo
 - [ ] **Step 1: Test** `la landing no declara escalas propias`: `index.html` no contiene `data-escala`.
 - [ ] **Step 2: Correr** → FAIL.
 - [ ] **Step 3: Borrar** el bloque completo de reglas `html[data-escala=…]`.
-- [ ] **Step 4: Correr** `node --test tests/` → PASS.
+- [ ] **Step 4: Correr** `node --test tests/*.test.cjs` → PASS.
 - [ ] **Step 5: Verificación de zoom 200 % (WCAG 1.4.4)** — Playwright a 640×400 CSS px con deviceScaleFactor 1 (equivale a 1280×800 al 200 %) y a 195×422 (390×844 al 200 %): recorrer paso 1 → dictamen; esperado: sin scroll horizontal (`document.documentElement.scrollWidth <= innerWidth`), botones y campos visibles y operables.
 - [ ] **Step 6: Commit** — `git commit -m "chore(css): retirar escalas de texto sin control (ISS-08)" -- index.html tests/shared-includes.test.cjs`
 

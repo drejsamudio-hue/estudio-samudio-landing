@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -694,133 +696,8 @@ function gv(event, params){
 // PREGUNTAS POR VERTICAL
 // consumo=0 → ROJO automático. prueba=0 → AMARILLO forzado.
 // ═══════════════════════════════════════════════════════════
-const PREGUNTAS = {
-  ahorro: {
-    titulo: "Tu plan de ahorro de auto",
-    qs: [
-      { id:"consumo", t:"¿El plan lo contrataste para uso personal o familiar (no para reventa comercial)?",
-        o:[["Sí, uso personal/familiar",2],["Es de mi actividad comercial/empresa",0]] },
-      { id:"problema", t:"¿Cuál es tu situación principal?",
-        o:[["La cuota se volvió impagable / ajustes desproporcionados",2],
-           ["Adjudicado pero no me entregan el auto o me piden integrar de más",2],
-           ["Me traban la baja / cancelación anticipada",1],
-           ["Otra",1]] },
-      { id:"prueba", t:"¿Tenés documentación del plan?",
-        o:[["Sí: contrato + comprobantes de pago + comunicaciones",2],
-           ["Tengo parte (algunos comprobantes o el contrato)",1],
-           ["No tengo casi nada",0]] },
-      { id:"monto", t:"Aproximadamente, ¿cuánto llevás pagado o cuánto está en juego?",
-        o:[["Un monto significativo (varias cuotas / valor del vehículo)",2],
-           ["Un monto intermedio",1],
-           ["Muy poco / recién arranqué",0]] }
-    ]
-  },
-  banco: {
-    titulo: "Tu reclamo bancario",
-    qs: [
-      { id:"consumo", t:"¿La cuenta/tarjeta es tuya como persona (no una cuenta comercial de tu empresa)?",
-        o:[["Sí, es personal",2],["Es cuenta comercial/empresa",0]] },
-      { id:"problema", t:"¿Cuál es el cargo que reclamás?",
-        o:[["Seguro que no solicité",2],
-           ["Débito automático que no reconozco",2],
-           ["Comisiones/cargos abusivos",1],
-           ["Intereses de refinanciación no informados",1]] },
-      { id:"prueba", t:"¿Podés mostrar el cobro?",
-        o:[["Sí: resúmenes donde aparece el cargo, y reclamé antes al banco",2],
-           ["Tengo los resúmenes pero no reclamé formalmente aún",1],
-           ["No tengo los resúmenes a mano",0]] },
-      { id:"monto", t:"¿Hace cuánto y con qué frecuencia te cobran?",
-        o:[["Hace varios meses/años, todos los meses",2],
-           ["Algunos meses",1],
-           ["Fue una sola vez / monto muy chico",0]] }
-    ]
-  },
-  fintech: {
-    titulo: "Tu reclamo fintech / préstamo digital",
-    qs: [
-      { id:"consumo", t:"¿La operación fue para uso personal o familiar (no para tu empresa)?",
-        o:[["Sí, uso personal/familiar",2],["Es de mi actividad comercial/empresa",0]] },
-      { id:"problema", t:"¿Cuál es el problema principal?",
-        o:[["Me acreditaron un préstamo que no solicité",2],
-           ["Me cobran una membresía o servicio que no contraté",2],
-           ["Operación o cargo que no reconozco en la plataforma",2],
-           ["Me bloquearon fondos o cuenta sin causa",1]] },
-      { id:"prueba", t:"¿Tenés registro de lo que pasó?",
-        o:[["Sí: capturas / mails / movimientos de la app que muestran el cargo",2],
-           ["Tengo algo pero no lo preservé formalmente",1],
-           ["No tengo ningún registro a mano",0]] },
-      { id:"monto", t:"¿Cuánto está en juego aproximadamente?",
-        o:[["Un monto relevante (más de un sueldo o cuota importante)",2],
-           ["Un monto intermedio",1],
-           ["Muy poco / cargo menor",0]] }
-    ]
-  },
-  debito: {
-    titulo: "Tu cobro duplicado por débito",
-    qs: [
-      { id:"consumo", t:"¿El servicio es para uso personal o familiar (no de tu empresa)?",
-        o:[["Sí, uso personal/familiar",2],["Es de mi actividad comercial/empresa",0]] },
-      { id:"problema", t:"¿Qué pasó exactamente?",
-        o:[["Pagué manualmente y el débito automático se ejecutó igual el mismo mes",2],
-           ["El proveedor reconoció el doble cobro pero no me devolvió todo lo que corresponde",2],
-           ["Imputaron parte del reintegro a una factura futura sin pedirme permiso",2],
-           ["Me cobraron dos veces pero no sé bien cómo",1]] },
-      { id:"prueba", t:"¿Podés mostrar ambos cobros?",
-        o:[["Sí: tengo el comprobante del pago manual y el resumen con el débito",2],
-           ["Tengo uno de los dos registros",1],
-           ["No tengo nada a mano",0]] },
-      { id:"monto", t:"¿Cuánto representa el doble cobro?",
-        o:[["Una cuota o factura significativa (telefonía, prepaga, streaming, etc.)",2],
-           ["Un monto menor pero que se repitió más de una vez",1],
-           ["Un monto muy chico / única vez",0]] }
-    ]
-  },
-  descuentos: {
-    titulo: "Tus descuentos sobre el sueldo",
-    qs: [
-      { id:"consumo", t:"¿Los préstamos que te descuentan los sacaste para uso personal o familiar (no para tu negocio)?",
-        o:[["Sí, uso personal/familiar",2],["Fueron para mi actividad comercial/empresa",0]] },
-      { id:"problema", t:"¿Qué está pasando?",
-        o:[["Entre préstamos y débitos me queda muy poco del sueldo para vivir",2],
-           ["El banco me sigue dando préstamos aunque ya estoy muy endeudado/a",2],
-           ["Pedí frenar el débito automático (stop debit) y no me lo permiten",2],
-           ["Me descuentan cuotas que no reconozco",1]] },
-      { id:"prueba", t:"¿Podés mostrar cuánto cobrás y cuánto te descuentan?",
-        o:[["Sí: recibos de sueldo y resúmenes de la cuenta donde se ven los débitos",2],
-           ["Tengo una de las dos cosas",1],
-           ["No tengo nada a mano",0]] },
-      { id:"monto", t:"Después de todos los descuentos, ¿cuánto te queda del sueldo?",
-        o:[["Menos de la mitad",2],
-           ["Entre la mitad y tres cuartos",1],
-           ["Más de tres cuartos",0]] }
-    ]
-  }
-};
-
-const NORMAS = {
-  base: [
-    'art. 4 LDC — deber de información',
-    'art. 37 LDC — cláusulas abusivas',
-    'art. 40 LDC — solidaridad en la cadena',
-    'art. 52 bis LDC — daño punitivo',
-    'art. 53 LDC — carga dinámica de la prueba'
-  ],
-  descuentos: [
-    'art. 14 bis CN — protección del salario',
-    'art. 42 CN — protección del consumidor',
-    'art. 36 LDC — operaciones de crédito para consumo',
-    'arts. 1710 y 1711 CCyCN — deber y acción de prevención del daño',
-    'art. 52 bis LDC — daño punitivo'
-  ]
-};
-
-const ETIQUETAS = {
-  ahorro:     { sheet:'Plan de ahorro', corto:'plan de ahorro',             largo:'Plan de ahorro' },
-  banco:      { sheet:'Bancario',       corto:'reclamo bancario',           largo:'Reclamo bancario' },
-  fintech:    { sheet:'Fintech',        corto:'fintech / préstamo digital', largo:'Fintech / préstamo digital' },
-  debito:     { sheet:'Débito duplicado', corto:'débito duplicado',         largo:'Débito duplicado' },
-  descuentos: { sheet:'Descuentos sobre sueldo', corto:'descuentos sobre el sueldo', largo:'Descuentos sobre el sueldo' }
-};
+const WIZARD = {{ site.data.wizard | jsonify }};
+const PREGUNTAS = WIZARD.preguntas, NORMAS = WIZARD.normas, ETIQUETAS = WIZARD.etiquetas;
 
 // ═══════════════════════════════════════════════════════════
 // NAVEGACIÓN FOLIADA (reversible, conserva respuestas)
