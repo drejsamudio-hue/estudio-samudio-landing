@@ -1,7 +1,7 @@
 # Sistema visual — Estudio Samudio
 
-Fuente única de verdad de los tokens. Están declarados en `_layouts/default.html`
-(bloque `:root`) y replicados a mano en `index.html`. **Si cambiás uno, cambialo en los dos.**
+Fuente única de verdad de los tokens: `_includes/tokens.css` (bloque `:root`), incluido por
+`index.html` y `_layouts/default.html`. Se cambia en un solo lugar.
 
 ## Color
 
