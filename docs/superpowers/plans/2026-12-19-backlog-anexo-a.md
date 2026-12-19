@@ -189,7 +189,7 @@ Decisión: ningún control lo activa y cada cambio de diseño lo mantiene; el zo
 - [ ] **Step 2: Correr** → FAIL.
 - [ ] **Step 3: Borrar** el bloque completo de reglas `html[data-escala=…]`.
 - [ ] **Step 4: Correr** `node --test tests/*.test.cjs` → PASS.
-- [ ] **Step 5: Verificación de zoom 200 % (WCAG 1.4.4)** — Playwright a 640×400 CSS px con deviceScaleFactor 1 (equivale a 1280×800 al 200 %) y a 195×422 (390×844 al 200 %): recorrer paso 1 → dictamen; esperado: sin scroll horizontal (`document.documentElement.scrollWidth <= innerWidth`), botones y campos visibles y operables.
+- [ ] **Step 5: Verificación de zoom 200 % (WCAG 1.4.4)** — Playwright a 640×400 CSS px con deviceScaleFactor 1 (equivale a 1280×800 al 200 %) y a 320×568 (mínimo de reflow de WCAG 1.4.10; 390 px al 200 % daría 195 px, por debajo de ese mínimo): recorrer paso 1 → dictamen; esperado: sin scroll horizontal (`document.documentElement.scrollWidth <= innerWidth`), botones y campos visibles y operables.
 - [ ] **Step 6: Commit** — `git commit -m "chore(css): retirar escalas de texto sin control (ISS-08)" -- index.html tests/shared-includes.test.cjs`
 
 ---

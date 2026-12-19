@@ -32,3 +32,7 @@ test('tokens.css define todas las variables usadas', () => {
 test('las tarjetas no repiten style en span.go', () => {
   assert.doesNotMatch(leer('index.html'), /class="go" style=/);
 });
+
+test('la landing no declara escalas propias', () => {
+  assert.doesNotMatch(leer('index.html'), /data-escala/);
+});
