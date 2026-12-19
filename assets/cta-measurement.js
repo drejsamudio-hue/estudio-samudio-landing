@@ -27,9 +27,12 @@
     if (!/^(www\.)?consumidormisiones\.com\.ar$/.test(location.hostname)) {
       window.samudioPreviewEvents = window.samudioPreviewEvents || [];
       window.samudioPreviewEvents.push({event:event, params:clean});
-      return;
+      return 'preview';
     }
-    if (typeof window.gtag === 'function') window.gtag('event', event, clean);
+    if (typeof window.gtag !== 'function') return 'none';
+    window.gtag('event', event, clean);
+    // queued: quedó en dataLayer porque gtag.js aún no cargó (o un bloqueador lo impide).
+    return window.google_tag_manager ? 'sent' : 'queued';
   };
   function params(el) {
     return {

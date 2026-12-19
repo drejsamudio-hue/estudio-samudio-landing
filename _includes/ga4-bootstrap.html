@@ -1,0 +1,31 @@
+<!-- GA4 diferido — carga tras primer scroll/tap o a los 3s (elimina tarea larga de main thread).
+     La cola dataLayer se define de entrada: los eventos previos a la carga quedan encolados, no se pierden. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', 'G-LTD1RWM91T', {
+    anonymize_ip: true,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+  function loadGtag(){
+    if (!/^(www\.)?consumidormisiones\.com\.ar$/.test(location.hostname)) return;
+    // Navegadores automatizados (Lighthouse, robots) no se miden: ensucian GA4 con poco tráfico.
+    if (navigator.webdriver || /HeadlessChrome|Lighthouse|PageSpeed|bot|crawler|spider/i.test(navigator.userAgent)) return;
+    if(window._gtagLoaded) return;
+    window._gtagLoaded = true;
+    var s = document.createElement('script');
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-LTD1RWM91T';
+    s.async = true;
+    document.head.appendChild(s);
+  }
+  window.addEventListener('scroll', loadGtag, {once:true, passive:true});
+  window.addEventListener('pointerdown', loadGtag, {once:true, passive:true});
+  setTimeout(loadGtag, 3000);
+{%- if include.on_load %}
+  // Notas: también al terminar de cargar, para no perder page_view de visitas cortas.
+  window.addEventListener('load', loadGtag, {once:true});
+{%- endif %}
+</script>

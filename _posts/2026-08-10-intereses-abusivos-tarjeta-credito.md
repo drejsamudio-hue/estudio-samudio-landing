@@ -7,6 +7,7 @@ vertical: "Bancario"
 wizard_vertical: banco
 slug: intereses-abusivos-tarjeta-credito
 date: 2026-08-10 11:30:00 -0300
+last_modified_at: 2026-08-10 11:30:00 -0300
 ---
 
 Pagás todos los meses y la deuda no baja. O peor: sube. Al principio pensás que es tu impresión, hasta que hacés la cuenta y comprobás que en un año pagaste más de lo que debías y seguís debiendo casi lo mismo.

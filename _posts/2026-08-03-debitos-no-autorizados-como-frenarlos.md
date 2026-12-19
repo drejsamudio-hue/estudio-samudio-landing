@@ -7,6 +7,7 @@ vertical: "Bancario"
 wizard_vertical: banco
 slug: debitos-no-autorizados-como-frenarlos
 date: 2026-08-06 09:00:00 -0300
+last_modified_at: 2026-08-11 03:14:00 -0300
 ---
 
 Hay una categoría de cargo que no depende de la letra chica de ningún contrato: el débito que directamente **nunca autorizaste**. Y hay una variante todavía más frecuente: el débito de algo que **sí autorizaste en su momento, pero que ya diste de baja**.

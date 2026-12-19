@@ -7,6 +7,7 @@ vertical: "Fintech"
 wizard_vertical: fintech
 slug: prestamo-no-solicitado-fintech-derechos
 date: 2026-08-01 09:00:00 -0300
+last_modified_at: 2026-08-11 01:42:06 -0300
 ---
 
 ## Abriste la app y había plata que no pediste

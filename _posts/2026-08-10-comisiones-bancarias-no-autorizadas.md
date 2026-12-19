@@ -7,6 +7,7 @@ vertical: "Bancario"
 wizard_vertical: banco
 slug: comisiones-bancarias-no-autorizadas
 date: 2026-08-10 10:30:00 -0300
+last_modified_at: 2026-08-10 10:30:00 -0300
 ---
 
 La mayoría de los cargos bancarios indebidos sobreviven por una sola razón: nadie mira el resumen. Son montos chicos, con nombres técnicos, debitados en silencio mes a mes. Individualmente parecen poca cosa; acumulados durante años, son mucha plata — tuya.

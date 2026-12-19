@@ -7,6 +7,7 @@ vertical: "Bancario"
 wizard_vertical: banco
 slug: clausulas-abusivas-contrato-bancario
 date: 2026-08-10 11:00:00 -0300
+last_modified_at: 2026-08-10 11:00:00 -0300
 ---
 
 "Está en el contrato que firmaste." Esa frase, repetida en cada reclamo bancario, tiene un problema: no siempre es una respuesta válida. Que una cláusula esté escrita no significa que sea legal.

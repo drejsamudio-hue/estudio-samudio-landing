@@ -7,6 +7,7 @@ vertical: "Planes de ahorro"
 wizard_vertical: ahorro
 slug: ley-defensa-consumidor-plan-ahorro
 date: 2026-08-10 09:30:00 -0300
+last_modified_at: 2026-08-10 09:30:00 -0300
 ---
 
 Los planes de ahorro son, jurídicamente, contratos de consumo. Eso significa que no se rigen solo por la letra chica que redactó la administradora: se rigen, ante todo, por la Ley 24.240 de Defensa del Consumidor. Y esa ley cambia por completo el tablero.

@@ -7,6 +7,7 @@ vertical: "Bancario"
 wizard_vertical: banco
 slug: cobros-indebidos-banco-derechos-consumidor
 date: 2026-08-01 09:00:00 -0300
+last_modified_at: 2026-08-11 01:42:06 -0300
 ---
 
 ## Ese cargo que aparece todos los meses y nunca pediste

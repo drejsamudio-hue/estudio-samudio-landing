@@ -7,6 +7,7 @@ vertical: "Planes de ahorro"
 wizard_vertical: ahorro
 slug: baja-plan-ahorro-devolucion
 date: 2026-08-03 09:00:00 -0300
+last_modified_at: 2026-08-03 10:10:03 -0300
 ---
 
 Decidiste dar de baja el plan. Pagaste cuotas durante meses o años y ahora querés recuperar tu dinero. Entonces aparecen las tres respuestas clásicas: "hay que esperar a que el grupo termine", "se descuenta un porcentaje" y —la más común— el silencio.

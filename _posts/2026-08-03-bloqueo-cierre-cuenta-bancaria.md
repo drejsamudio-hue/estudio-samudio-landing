@@ -7,6 +7,7 @@ vertical: "Bancario"
 wizard_vertical: banco
 slug: bloqueo-cierre-cuenta-bancaria
 date: 2026-08-03 09:00:00 -0300
+last_modified_at: 2026-08-03 10:10:03 -0300
 ---
 
 Un día la app no abre. O abre y el saldo está, pero no podés mover un peso. Vas a la sucursal y la respuesta es alguna variante de: "es una decisión del área de cumplimiento, no tenemos más información".
