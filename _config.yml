@@ -5,6 +5,7 @@ url: "https://consumidormisiones.com.ar"
 baseurl: ""
 lang: es-AR
 permalink: /notas/:slug/
+timezone: America/Argentina/Buenos_Aires
 future: true
 
 # --- SEO / Social ---

@@ -14,8 +14,13 @@ test('ninguna página redeclara la paleta a mano', () => {
 test('ambas páginas incluyen tokens y bootstrap de GA4', () => {
   for (const f of PAGINAS) {
     assert.match(leer(f), /\{% include tokens\.css %\}/, f);
-    assert.match(leer(f), /\{% include ga4-bootstrap\.html %\}/, f);
+    assert.match(leer(f), /\{% include ga4-bootstrap\.html( on_load=true)? %\}/, f);
   }
+});
+
+test('las notas cargan gtag.js también en window load', () => {
+  assert.match(leer('_layouts/default.html'), /\{% include ga4-bootstrap\.html on_load=true %\}/);
+  assert.match(leer('_includes/ga4-bootstrap.html'), /if include\.on_load[\s\S]*addEventListener\('load', loadGtag/);
 });
 
 test('tokens.css define todas las variables usadas', () => {

@@ -630,7 +630,7 @@ function gv(event, params){
 // PREGUNTAS POR VERTICAL
 // consumo=0 → ROJO automático. prueba=0 → AMARILLO forzado.
 // ═══════════════════════════════════════════════════════════
-const WIZARD = {{ site.data.wizard | jsonify }};
+const WIZARD = {{ site.data.wizard | jsonify | replace: '</', '<\/' }};
 const PREGUNTAS = WIZARD.preguntas, NORMAS = WIZARD.normas, ETIQUETAS = WIZARD.etiquetas;
 
 // ═══════════════════════════════════════════════════════════

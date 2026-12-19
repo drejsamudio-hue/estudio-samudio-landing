@@ -17,7 +17,7 @@ automatizados (Lighthouse, robots). Probar en otro dominio da siempre "no llega"
 | Consola | Significa | Qué hacer |
 |---|---|---|
 | `[GA4] dictamen_view: sent` | Entregado a gtag.js ya cargado | Seguir con el paso 2 |
-| `[GA4] dictamen_view: queued` | Quedó en `dataLayer`: gtag.js todavía no cargó o está bloqueado | Esperar 3 s o hacer scroll; si sigue en `queued`, revisar bloqueadores y la pestaña **Network** (`gtag/js?id=G-LTD1RWM91T`) |
+| `[GA4] dictamen_view: queued` | Quedó en `dataLayer`: gtag.js todavía no cargó o está bloqueado | El estado se calcula al disparar el evento y no se actualiza. Escribir `typeof google_tag_manager` en la consola: si da `"undefined"` tras unos segundos, hay un bloqueador o gtag.js no cargó (pestaña **Network**, `gtag/js?id=G-LTD1RWM91T`) |
 | `[GA4] dictamen_view: preview` | No estás en el dominio de producción | Abrir la URL del paso 1 |
 
 `whatsapp_click` no pasa por esa línea de consola: lo genera `assets/cta-measurement.js` al tocar

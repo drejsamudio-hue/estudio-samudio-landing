@@ -44,6 +44,11 @@ test('en producción con gtag.js cargado devuelve sent', () => {
   assert.equal(window.samudioTrack('whatsapp_click', { cta_id: 'resultado_whatsapp' }), 'sent');
 });
 
+test('sin función gtag devuelve none', () => {
+  const { window } = cargar('consumidormisiones.com.ar', { gtag: undefined });
+  assert.equal(window.samudioTrack('dictamen_view', {}), 'none');
+});
+
 test('no deja pasar parámetros fuera de la lista blanca', () => {
   const { window, llamadas } = cargar('consumidormisiones.com.ar');
   window.samudioTrack('dictamen_view', { vertical: 'ahorro', nombre: 'X' });

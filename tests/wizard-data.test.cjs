@@ -29,3 +29,17 @@ test('index.html no contiene Liquid fuera del volcado de datos e includes', () =
   const liquid = html.match(/\{\{[^}]*\}\}|\{%[^%]*%\}/g) || [];
   assert.ok(liquid.every(t => /site\.data\.wizard|include /.test(t)), liquid.join(' '));
 });
+
+test('los includes de la landing no traen Liquid accidental', () => {
+  for (const f of ['wizard-logic.js', 'tokens.css']) {
+    const t = fs.readFileSync(path.join(raiz, '_includes', f), 'utf8');
+    assert.doesNotMatch(t, /\{\{|\{%/, f);
+  }
+});
+
+test('los textos del evaluador no pueden cortar el <script> donde se vuelcan', () => {
+  const t = fs.readFileSync(path.join(raiz, '_data', 'wizard.json'), 'utf8');
+  assert.doesNotMatch(t, /<!--/);
+  const html = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
+  assert.match(html, /jsonify \| replace: '<\/', '<\\\/' \}\}/);
+});
